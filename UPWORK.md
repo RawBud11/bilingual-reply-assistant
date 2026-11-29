@@ -52,11 +52,11 @@ Send me a few sanitized sample tickets and a couple of your help articles, and I
 
 **English:**
 
-I built a tool that drafts English and Spanish replies from a help center, with the source articles cited and a person reviewing every draft. It hides card numbers and codes, blocks drafts that ask for a CVV or promise a refund, and sends lost cards and fraud straight to a person. You can try it free in demo mode: GitHub: <repo-url>. Send me a few sanitized sample tickets and a couple of your help articles, and I'll show you the drafts it makes.
+I built a tool that drafts English and Spanish replies from a help center, with the source articles cited and a person reviewing every draft. It hides card numbers and codes, blocks drafts that ask for a CVV or promise a refund, and sends lost cards and fraud straight to a person. You can try it free in demo mode: GitHub: https://github.com/RawBud11/bilingual-reply-assistant. Send me a few sanitized sample tickets and a couple of your help articles, and I'll show you the drafts it makes.
 
 **Español:**
 
-Hice una herramienta que redacta borradores de respuesta en inglés y español a partir de un centro de ayuda, citando los artículos que usa, y una persona revisa cada borrador antes de enviarlo. Oculta números de tarjeta y códigos, bloquea borradores que piden el CVV o prometen un reembolso, y manda las tarjetas perdidas y los fraudes directo a una persona. Puedes probarla gratis en modo demo: GitHub: <repo-url>. Envíame algunos tickets de ejemplo, sin datos reales, y un par de tus artículos de ayuda, y te muestro los borradores que genera.
+Hice una herramienta que redacta borradores de respuesta en inglés y español a partir de un centro de ayuda, citando los artículos que usa, y una persona revisa cada borrador antes de enviarlo. Oculta números de tarjeta y códigos, bloquea borradores que piden el CVV o prometen un reembolso, y manda las tarjetas perdidas y los fraudes directo a una persona. Puedes probarla gratis en modo demo: GitHub: https://github.com/RawBud11/bilingual-reply-assistant. Envíame algunos tickets de ejemplo, sin datos reales, y un par de tus artículos de ayuda, y te muestro los borradores que genera.
 
 (The Spanish snippet uses tú. If the client writes with usted, switch to usted: "Puede probarla", "Envíeme", "sus artículos", "le muestro".)
 
@@ -76,4 +76,4 @@ Optional extra images, taken from a real demo run:
 
 ## Link
 
-GitHub: <repo-url>
+GitHub: https://github.com/RawBud11/bilingual-reply-assistant
