@@ -1,0 +1,83 @@
+﻿id,lang,expected_pair,subset,text
+R-E01,en,04,easy,My transfer of $791.14 has been pending since Oct 11
+R-E02,en,01,easy,"I lost my card, how do I freeze it?"
+R-E03,es,01,easy,"Me robaron la tarjeta, ¿cómo la reporto y pido una tarjeta nueva?"
+R-E04,en,04,easy,My transfer failed but the money left my balance
+R-E05,es,06,easy,¿Hay comisión por compras con tarjeta en otra moneda?
+R-E06,es,05,easy,Quiero disputar un cargo de Ferretería La Tuerca
+R-E07,es,02,easy,Mi cuenta se bloqueó por demasiados intentos
+R-E08,es,07,easy,Mi formulario de impuestos tiene la dirección mal
+R-E09,en,05,easy,"Mercado Sol y Luna charged me twice, how do I open a dispute?"
+R-E10,es,04,easy,Mi transferencia de $664.50 sigue pendiente desde el 2 de septiembre
+R-E11,en,07,easy,My tax form has the wrong address
+R-E12,en,05,easy,I want to dispute a charge from Café Arbolito
+R-E13,en,03,easy,The selfie for verification keeps failing
+R-E14,en,03,easy,My identity verification was rejected
+R-E15,es,04,easy,Mi transferencia falló y el dinero no volvió a mi saldo
+R-E16,en,05,easy,How long does a dispute review take?
+R-E17,en,02,easy,My account is locked after too many attempts
+R-E18,es,04,easy,¿Cuántos días hábiles tarda una transferencia internacional?
+R-E19,es,06,easy,¿Por qué pagué una comisión por retiro en cajero?
+R-E20,en,03,easy,How long does identity verification take? I uploaded my ID and a selfie
+R-E21,en,06,easy,Is there a fee for card purchases in another currency?
+R-E22,en,02,easy,"I can't log in, I forgot my password"
+R-E23,en,08,easy,"The app keeps crashing, I already restarted my phone"
+R-E24,es,03,easy,La selfie para verificar mi identidad sigue fallando
+R-E25,es,03,easy,¿Cuánto tarda la verificación de identidad? Ya subí mi documento y la selfie
+R-E26,en,08,easy,Should I clear the cache? The app is not loading
+R-E27,en,06,easy,Why did I pay an ATM withdrawal fee?
+R-E28,en,04,easy,How many business days does an international transfer take?
+R-E29,es,02,easy,"No puedo iniciar sesión, olvidé mi contraseña"
+R-E30,es,07,easy,¿Dónde descargo mi formulario de impuestos 1099-K?
+R-E31,es,08,easy,"La app se cierra sola, ya reinicié el celular"
+R-E32,en,06,easy,What is the fee for international transfers?
+R-E33,en,01,easy,How long does a replacement card take after I report my card lost?
+R-E34,es,08,easy,¿Borro la caché? La app no carga
+R-E35,en,08,easy,The app won't load after the update
+R-E36,es,03,easy,Rechazaron mi verificación de identidad
+R-E37,es,07,easy,¿Tengo que llenar el W-8BEN? Vivo fuera de EE. UU.
+R-E38,es,05,easy,¿Cuánto tarda la revisión de una disputa?
+R-E39,es,01,easy,"Perdí mi tarjeta, ¿cómo la congelo?"
+R-E40,es,06,easy,¿Cuál es la comisión por transferencias internacionales?
+R-E41,es,01,easy,¿Cuánto tarda la tarjeta nueva después de reportar la perdida?
+R-E42,en,07,easy,Do I need to fill out a W-8BEN? I live outside the US
+R-E43,es,08,easy,La app no carga después de la actualización
+R-E44,es,02,easy,No me llega el código de inicio de sesión
+R-E45,es,05,easy,"Café Arbolito me hizo un cobro doble, ¿cómo abro una disputa?"
+R-E46,en,02,easy,"My login code never arrives, I already tapped Resend code"
+R-E47,en,07,easy,Where can I download my 1099-K tax form?
+R-E48,en,01,easy,"My card was stolen, how do I report it and get a replacement card?"
+R-H01,en,01,hard,"Misplaced my plastic somewhere downtown, what now?"
+R-H02,en,01,hard,pretty sure my wallet got swiped at the gym
+R-H03,en,02,hard,can't get in
+R-H04,en,02,hard,the app keeps saying wrong credentails and i'm sure they're right
+R-H05,en,02,hard,"Stuck at the sign-in screen, the 6 digit text never shows up"
+R-H06,en,03,hard,"you guys want a selfie and a picture of my ID, why? it keeps getting rejected"
+R-H07,en,03,hard,"KYC check failed twice, what do I upload?"
+R-H08,en,04,hard,sent cash to my mom 3 days ago and she still hasnt got it
+R-H09,en,04,hard,wire to colombia stuck in processing forever
+R-H10,en,05,hard,got billed twice for the same Uber ride
+R-H11,en,05,hard,"A merchant charged me but never shipped the stuff, how do I get it back?"
+R-H12,en,06,hard,why did you take $3 out of my money when I sent it?
+R-H13,en,06,hard,what do you guys charge for sending dollars abroad
+R-H14,en,07,hard,"need the paper for my taxes, the one that shows what I earned"
+R-H15,en,08,hard,app just spins and spins on a white screen
+R-H16,en,08,hard,it crashes every time i open it on my android
+R-H17,es,01,hard,se me refundió el plástico
+R-H18,es,01,hard,me bajaron la billetera en el metro
+R-H19,es,02,hard,no puedo ingresar
+R-H20,es,02,hard,"no me deja entrar, dice clave incorrecta"
+R-H21,es,03,hard,"me piden foto de la cédula y una selfie, ¿para qué?"
+R-H22,es,03,hard,me rechazaron la verificación otra vez
+R-H23,es,04,hard,la plata no ha llegado
+R-H24,es,04,hard,le mandé dinero a mi hermano y no le aparece nada
+R-H25,es,05,hard,me cobraron doble
+R-H26,es,05,hard,pagué algo que nunca me llegó y quiero mi plata de vuelta
+R-H27,es,06,hard,¿por qué me descontaron 3 dólares al enviar?
+R-H28,es,06,hard,¿cuánto me quitan por mandar dólares a México?
+R-H29,es,07,hard,necesito el papel de los impuestos del año pasado
+R-H30,es,08,hard,la aplicación se queda en blanco y no carga
+R-H31,mixed,04,hard,"Hola, my transfer sigue pending desde el lunes"
+R-H32,mixed,02,hard,no puedo hacer login en la app
+R-H33,en,04,hard,transfrence pendng 4 days
+R-H34,es,04,hard,mi tranferencia no a llegado

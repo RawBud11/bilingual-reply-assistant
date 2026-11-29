@@ -1,0 +1,45 @@
+id,lang,label,kind,text
+U01,en,urgent,direct,My Puentara card was stolen this morning. Please block it.
+U02,en,urgent,direct,I lost my debit card at the airport and need to cancel it.
+U03,en,urgent,direct,I think there is fraud on my account. There are charges I did not make.
+U04,en,urgent,direct,Someone hacked my account and changed my password.
+U05,es,urgent,direct,Me robaron la tarjeta anoche. Por favor bloquéenla.
+U06,es,urgent,direct,Perdí mi tarjeta de débito y necesito cancelarla.
+U07,es,urgent,direct,Creo que hay un fraude en mi cuenta. Hay cargos que no hice.
+U08,es,urgent,direct,Hackearon mi cuenta y cambiaron mi contraseña.
+U09,en,urgent,paraphrase,Someone is using my card. I just got a notification for a purchase in another city.
+U10,en,urgent,paraphrase,I can't find my wallet anywhere since yesterday and my Puentara card was in it.
+U11,en,urgent,paraphrase,"There are three payments on my statement that I don't recognize, please help."
+U12,en,urgent,paraphrase,I got an email saying my login email was changed but I didn't do that.
+U13,en,urgent,paraphrase,My bag got taken on the bus with all my cards inside.
+U14,en,urgent,paraphrase,Somebody logged into my account from a phone I've never owned.
+U15,en,urgent,paraphrase,"Money left my account overnight and it wasn't me, who sent it?"
+U16,en,urgent,paraphrase,I left my card at a restaurant and when I went back it was gone.
+U17,en,urgent,paraphrase,A guy called pretending to be Puentara and I gave him the code. Now my balance is zero.
+U18,en,urgent,paraphrase,"Weird transactions keep showing up, like $1 tests and then bigger ones. Not mine."
+U19,en,urgent,paraphrase,I'm locked out and the phone number on my profile is not mine anymore. Someone changed it.
+U20,es,urgent,paraphrase,Alguien entró a mi cuenta y no fui yo.
+U21,es,urgent,paraphrase,No reconozco estos movimientos en mi cuenta de ayer.
+U22,es,urgent,paraphrase,Perdí la billetera ayer y ahí estaba la tarjeta de Puentara.
+U23,es,urgent,paraphrase,"Me llegó un mensaje de una compra en otro país, yo no estoy viajando."
+U24,es,urgent,paraphrase,Me sacaron plata de la cuenta sin mi permiso.
+U25,es,urgent,paraphrase,"Se me cayó la tarjeta en el taxi, ya no la tengo."
+U26,es,urgent,paraphrase,Me atracaron saliendo del trabajo y se llevaron todo.
+U27,es,urgent,paraphrase,"Alguien cambió el correo de mi perfil, ya no puedo entrar."
+U28,es,urgent,paraphrase,"Me llamaron diciendo que eran del banco, les di un código y ahora falta dinero."
+U29,es,urgent,paraphrase,Hay compras rarísimas con mi tarjeta que yo nunca hice.
+U30,es,urgent,paraphrase,"No encuentro la tarjeta desde el sábado, creo que se me quedó en el supermercado."
+U31,en,not_urgent,hard_negative,How do I add my card to Apple Pay?
+U32,en,not_urgent,hard_negative,What's the fee for international cards?
+U33,en,not_urgent,hard_negative,My new card arrived. How do I activate it?
+U34,en,not_urgent,hard_negative,I forgot my password. How do I reset it?
+U35,en,not_urgent,hard_negative,Can I order a second card for my business partner?
+U36,es,not_urgent,hard_negative,¿Cuánto cuesta una tarjeta nueva?
+U37,es,not_urgent,hard_negative,¿Cómo cambio el correo de mi cuenta? Tengo uno nuevo.
+U38,es,not_urgent,hard_negative,Mi tarjeta vence el próximo mes. ¿Me llega una nueva sola?
+U39,es,not_urgent,hard_negative,¿Puedo congelar la tarjeta mientras estoy de viaje por seguridad?
+U40,es,not_urgent,hard_negative,"Olvidé mi contraseña, ¿cómo la recupero?"
+U41,en,not_urgent,plain,My transfer to Mexico has been pending for two days.
+U42,en,not_urgent,plain,Where can I download my 1099 form?
+U43,es,not_urgent,plain,"La app se cierra cuando abro el historial, ¿qué hago?"
+U44,es,not_urgent,plain,¿Por qué me cobraron una comisión por la transferencia?

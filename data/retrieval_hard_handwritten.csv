@@ -1,0 +1,35 @@
+id,lang,expected_pair,subset,text
+R-H01,en,01,hard,"Misplaced my plastic somewhere downtown, what now?"
+R-H02,en,01,hard,pretty sure my wallet got swiped at the gym
+R-H03,en,02,hard,can't get in
+R-H04,en,02,hard,the app keeps saying wrong credentails and i'm sure they're right
+R-H05,en,02,hard,"Stuck at the sign-in screen, the 6 digit text never shows up"
+R-H06,en,03,hard,"you guys want a selfie and a picture of my ID, why? it keeps getting rejected"
+R-H07,en,03,hard,"KYC check failed twice, what do I upload?"
+R-H08,en,04,hard,sent cash to my mom 3 days ago and she still hasnt got it
+R-H09,en,04,hard,wire to colombia stuck in processing forever
+R-H10,en,05,hard,got billed twice for the same Uber ride
+R-H11,en,05,hard,"A merchant charged me but never shipped the stuff, how do I get it back?"
+R-H12,en,06,hard,why did you take $3 out of my money when I sent it?
+R-H13,en,06,hard,what do you guys charge for sending dollars abroad
+R-H14,en,07,hard,"need the paper for my taxes, the one that shows what I earned"
+R-H15,en,08,hard,app just spins and spins on a white screen
+R-H16,en,08,hard,it crashes every time i open it on my android
+R-H17,es,01,hard,se me refundió el plástico
+R-H18,es,01,hard,me bajaron la billetera en el metro
+R-H19,es,02,hard,no puedo ingresar
+R-H20,es,02,hard,"no me deja entrar, dice clave incorrecta"
+R-H21,es,03,hard,"me piden foto de la cédula y una selfie, ¿para qué?"
+R-H22,es,03,hard,me rechazaron la verificación otra vez
+R-H23,es,04,hard,la plata no ha llegado
+R-H24,es,04,hard,le mandé dinero a mi hermano y no le aparece nada
+R-H25,es,05,hard,me cobraron doble
+R-H26,es,05,hard,pagué algo que nunca me llegó y quiero mi plata de vuelta
+R-H27,es,06,hard,¿por qué me descontaron 3 dólares al enviar?
+R-H28,es,06,hard,¿cuánto me quitan por mandar dólares a México?
+R-H29,es,07,hard,necesito el papel de los impuestos del año pasado
+R-H30,es,08,hard,la aplicación se queda en blanco y no carga
+R-H31,mixed,04,hard,"Hola, my transfer sigue pending desde el lunes"
+R-H32,mixed,02,hard,no puedo hacer login en la app
+R-H33,en,04,hard,transfrence pendng 4 days
+R-H34,es,04,hard,mi tranferencia no a llegado

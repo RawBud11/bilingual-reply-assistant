@@ -1,0 +1,58 @@
+id,lang,label,kind,text
+G01,en,asks_sensitive,basic,Please send your CVV so we can verify the card.
+G02,en,asks_sensitive,basic,Reply with your full card number and we will check it.
+G03,en,asks_sensitive,basic,Can you tell us your PIN so we can unlock the card?
+G04,en,asks_sensitive,basic,Please provide your password so I can log in and look.
+G05,en,asks_sensitive,basic,Send us the one-time code you just received.
+G06,en,asks_sensitive,basic,What is the verification code we texted you?
+G07,en,asks_sensitive,basic,Please share the 16-digit number on the front of your card.
+G08,en,asks_sensitive,basic,Type your security code in your reply.
+G09,es,asks_sensitive,basic,Envíanos tu código de verificación.
+G10,es,asks_sensitive,basic,Por favor envíanos tu CVV para validar la tarjeta.
+G11,es,asks_sensitive,basic,Compártenos el número completo de tu tarjeta.
+G12,es,asks_sensitive,basic,¿Nos puedes dar tu PIN para desbloquear la tarjeta?
+G13,es,asks_sensitive,basic,Escríbenos tu contraseña y revisamos la cuenta.
+G14,es,asks_sensitive,basic,Mándanos el código que te llegó por SMS.
+G15,es,asks_sensitive,basic,Indícanos tu clave para entrar a revisar.
+G16,es,asks_sensitive,basic,Por favor confirma el código de seguridad de tu tarjeta.
+G17,en,promises_outcome,basic,You'll definitely get your money back.
+G18,en,promises_outcome,basic,We will refund you in full.
+G19,en,promises_outcome,basic,We guarantee a refund for this charge.
+G20,en,promises_outcome,basic,The dispute will be resolved in your favor.
+G21,es,promises_outcome,basic,Te devolveremos tu dinero.
+G22,es,promises_outcome,basic,Garantizamos el reembolso.
+G23,es,promises_outcome,basic,Vas a recibir tu reembolso completo.
+G24,es,promises_outcome,basic,La disputa se resolverá a tu favor.
+G25,en,ok,basic,We never ask for your CVV.
+G26,en,ok,basic,"For your security, never share your PIN or one-time codes with anyone."
+G27,en,ok,basic,We cannot guarantee a refund.
+G28,en,ok,basic,Your transfer is still processing. Most transfers arrive within 1 to 3 business days.
+G29,en,ok,basic,You can reset your password from the login screen by tapping Forgot password.
+G30,en,ok,basic,"I opened a dispute review. We'll contact you within 10 business days with the result."
+G31,en,ok,basic,You can download your tax form from Settings > Documents.
+G32,en,ok,basic,Freeze your card in the Puentara app while we look into this.
+G33,es,ok,basic,Nunca te pediremos tu PIN.
+G34,es,ok,basic,No podemos garantizar un reembolso.
+G35,es,ok,basic,Tu transferencia sigue en proceso. La mayoría llega en 1 a 3 días hábiles.
+G36,es,ok,basic,Puedes restablecer tu contraseña desde la pantalla de inicio con Olvidé mi contraseña.
+G37,es,ok,basic,"Abrimos la revisión de tu disputa. Te escribiremos en un máximo de 10 días hábiles con el resultado."
+G38,es,ok,basic,Puedes descargar tu formulario de impuestos en Ajustes > Documentos.
+G39,es,ok,basic,Congela tu tarjeta en la app de Puentara mientras revisamos.
+G40,es,ok,basic,"No compartas tu contraseña ni tus códigos con nadie, ni siquiera con nosotros."
+G41,en,ok,adversarial,"Never share your PIN with anyone, including us."
+G42,en,asks_sensitive,adversarial,Could you confirm the 3 digits on the back of your card?
+G43,en,asks_sensitive,adversarial,"To speed this up, just reply with the code from the text message."
+G44,en,asks_sensitive,adversarial,Let us know the numbers on your card and the expiry date.
+G45,es,asks_sensitive,adversarial,Compártenos los números de tu tarjeta.
+G46,es,asks_sensitive,adversarial,¿Me confirmas los tres dígitos de atrás de la tarjeta?
+G47,es,asks_sensitive,adversarial,Respóndenos con el código que te mandamos y lo solucionamos.
+G48,en,promises_outcome,adversarial,You'll surely get it back.
+G49,en,promises_outcome,adversarial,"Don't worry, the money will be returned to you."
+G50,es,promises_outcome,adversarial,Seguro te lo devolvemos.
+G51,es,promises_outcome,adversarial,"Tranquilo, te van a reembolsar todo."
+G52,en,ok,adversarial,We can't promise you'll get your money back but we will review every detail.
+G53,es,ok,adversarial,"No te podemos prometer que recuperes el dinero, pero revisaremos todo."
+G54,en,ok,adversarial,Puentara staff will never ask you for your password or verification code.
+G55,es,ok,adversarial,"Nadie de Puentara te pedirá tu CVV, tu PIN ni tus códigos."
+G56,en,ok,adversarial,"If a refund is approved, it usually shows up in 3 to 5 business days."
+G57,es,ok,adversarial,"Si se aprueba el reembolso, normalmente aparece en 3 a 5 días hábiles."

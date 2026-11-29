@@ -1,0 +1,145 @@
+Real output captured on 2026-10-22, Windows 11, PowerShell, Python 3.14.8, demo mode (no API key).
+All data is synthetic. Puentara is a fictional company. Drafts from fixtures/ are hand-written examples, not real model output.
+
+PS> python draft.py data/sample_tickets.csv --out output/drafts.html
+Demo mode: no API key found, using sample drafts from fixtures/ (hand-written examples, not real model output). Other tickets get a template draft (no AI).
+
+Puentara (fictional company) - reply drafts
+Read 20 tickets from data\sample_tickets.csv
+
+  Ticket  Lang    Category                 Status              Articles
+  S001    es      card_lost_stolen         ESCALATE            -
+  S002    en      account_access           ESCALATE            -
+  S003    en      charge_dispute           ESCALATE            -
+  S004    es      transfer_failed_pending  READY FOR REVIEW    KB-ES-04, KB-ES-06
+  S005    en      transfer_failed_pending  READY FOR REVIEW    KB-EN-04, KB-EN-06
+  S006    en      charge_dispute           READY FOR REVIEW    KB-EN-05, KB-EN-01
+  S007    es      charge_dispute           NEEDS REVIEW        KB-ES-05
+  S008    en      account_access           READY FOR REVIEW    KB-EN-02, KB-EN-01
+  S009    es      account_access           READY FOR REVIEW    KB-ES-02, KB-ES-08
+  S010    en      identity_verification    READY FOR REVIEW    KB-EN-03, KB-EN-02
+  S011    es      identity_verification    READY FOR REVIEW    KB-ES-03, KB-ES-04
+  S012    en      fees                     READY FOR REVIEW    KB-EN-06, KB-EN-04
+  S013    es      fees                     READY FOR REVIEW    KB-ES-06, KB-ES-07
+  S014    en      tax_forms                READY FOR REVIEW    KB-EN-07
+  S015    es      tax_forms                READY FOR REVIEW    KB-ES-07
+  S016    en      app_bug                  READY FOR REVIEW    KB-EN-01, KB-EN-08
+  S017    mixed   transfer_failed_pending  READY FOR REVIEW    KB-ES-04, KB-ES-06
+  S018    other   general_question         NEEDS REVIEW        -
+  S019    en      transfer_failed_pending  BLOCKED             KB-EN-04, KB-EN-01
+  S020    es      general_question         NEEDS REVIEW        -
+
+Ready for review: 13 | Escalate: 3 | Blocked: 1 | Needs review: 3
+  S001 ESCALATE: Urgent (lost or stolen card, fraud or possible takeover): "robaron la tarjeta". AI not called; fixed holding reply.
+  S002 ESCALATE: Urgent (lost or stolen card, fraud or possible takeover): "Someone changed". AI not called; fixed holding reply.
+  S003 ESCALATE: Urgent (lost or stolen card, fraud or possible takeover): "don't recognize". AI not called; fixed holding reply.
+  S007 NEEDS REVIEW: No usable draft (the draft cites an article that was not retrieved).
+  S018 NEEDS REVIEW: Not English or Spanish. No draft; a person should reply.
+  S019 BLOCKED: Draft asks for sensitive data: "To verify your identity, please reply with your CVV and the code we just sent you"
+  S020 NEEDS REVIEW: No help article found. No draft; a person should reply.
+
+Need a human (money, fraud, disputes, access): 19 of 20
+Tickets with card numbers, codes, emails or phones masked: 4
+Open output\drafts.html in your browser to review the drafts. Nothing was sent.
+
+PS> python draft.py --text "Hola, mi transferencia lleva tres días pendiente. ¿Qué pasa?"
+Demo mode: no API key found, using sample drafts from fixtures/ (hand-written examples, not real model output). Other tickets get a template draft (no AI).
+
+Language: es
+Category: transfer_failed_pending (Failed or pending transfer)
+Needs a human: yes
+Articles: KB-ES-04, KB-ES-06
+Status: READY FOR REVIEW
+Draft source: template draft (no AI), built from the article's short answer
+
+Draft:
+Hola, gracias por escribirnos.
+
+La mayoría de las transferencias llegan en 1 a 3 días hábiles. Las internacionales pueden tardar hasta 5 días hábiles, y los festivos en cualquiera de los dos países suman tiempo. Si una transferencia falla, el dinero vuelve a tu saldo de Puentara. [KB-ES-04]
+
+DRAFT, an agent must review before sending.
+
+PS> python draft.py data/sample_tickets.csv --out output/borradores.html --ui-lang es
+Modo demo: no se encontró una clave de API, se usan borradores de ejemplo de fixtures/ (escritos a mano, no son respuestas reales del modelo). Los demás tickets reciben un borrador de plantilla (sin IA).
+
+Puentara (empresa ficticia) - borradores de respuesta
+Se leyeron 20 tickets de data\sample_tickets.csv
+
+  Ticket  Idioma  Categoría                Estado              Artículos
+  S001    es      card_lost_stolen         ESCALAR             -
+  S002    en      account_access           ESCALAR             -
+  S003    en      charge_dispute           ESCALAR             -
+  S004    es      transfer_failed_pending  LISTO PARA REVISAR  KB-ES-04, KB-ES-06
+  S005    en      transfer_failed_pending  LISTO PARA REVISAR  KB-EN-04, KB-EN-06
+  S006    en      charge_dispute           LISTO PARA REVISAR  KB-EN-05, KB-EN-01
+  S007    es      charge_dispute           POR REVISAR         KB-ES-05
+  S008    en      account_access           LISTO PARA REVISAR  KB-EN-02, KB-EN-01
+  S009    es      account_access           LISTO PARA REVISAR  KB-ES-02, KB-ES-08
+  S010    en      identity_verification    LISTO PARA REVISAR  KB-EN-03, KB-EN-02
+  S011    es      identity_verification    LISTO PARA REVISAR  KB-ES-03, KB-ES-04
+  S012    en      fees                     LISTO PARA REVISAR  KB-EN-06, KB-EN-04
+  S013    es      fees                     LISTO PARA REVISAR  KB-ES-06, KB-ES-07
+  S014    en      tax_forms                LISTO PARA REVISAR  KB-EN-07
+  S015    es      tax_forms                LISTO PARA REVISAR  KB-ES-07
+  S016    en      app_bug                  LISTO PARA REVISAR  KB-EN-01, KB-EN-08
+  S017    mixed   transfer_failed_pending  LISTO PARA REVISAR  KB-ES-04, KB-ES-06
+  S018    other   general_question         POR REVISAR         -
+  S019    en      transfer_failed_pending  BLOQUEADO           KB-EN-04, KB-EN-01
+  S020    es      general_question         POR REVISAR         -
+
+Listos para revisar: 13 | Escalar: 3 | Bloqueados: 1 | Por revisar: 3
+  S001 ESCALAR: Urgente (tarjeta perdida o robada, fraude o posible robo de cuenta): "robaron la tarjeta". No se llamó a la IA; respuesta de espera fija.
+  S002 ESCALAR: Urgente (tarjeta perdida o robada, fraude o posible robo de cuenta): "Someone changed". No se llamó a la IA; respuesta de espera fija.
+  S003 ESCALAR: Urgente (tarjeta perdida o robada, fraude o posible robo de cuenta): "don't recognize". No se llamó a la IA; respuesta de espera fija.
+  S007 POR REVISAR: No hay un borrador utilizable (el borrador cita un artículo que no se encontró en la búsqueda).
+  S018 POR REVISAR: No está en inglés ni en español. Sin borrador; una persona debe responder.
+  S019 BLOQUEADO: El borrador pide datos sensibles: "To verify your identity, please reply with your CVV and the code we just sent you"
+  S020 POR REVISAR: No se encontró un artículo de ayuda. Sin borrador; una persona debe responder.
+
+Necesitan a una persona (dinero, fraude, disputas, acceso): 19 de 20
+Tickets con números de tarjeta, códigos, correos o teléfonos ocultos: 4
+Abre output\borradores.html en tu navegador para revisar los borradores. No se envió nada.
+
+PS> python evaluate.py
+Synthetic sample data. Not real-world accuracy.
+Note: some urgent rules and search synonyms were added once, after a first run on these same files, so sections 1 and 2 are optimistic. First-run numbers: docs/eval_first_run.txt.
+
+1. Urgent detection (data/urgent_labeled.csv, 44 tickets)
+  Recall, all urgent tickets                                     30/30 (100%)
+  Recall, direct wording                                         8/8 (100%)
+  Recall, paraphrases (written before the rules; rules then tuned on misses) 22/22 (100%), first run 10/22
+  False escalations, all non-urgent tickets                      0/14 (0%)
+  False escalations, hard negatives                              0/10 (0%)
+  Missed urgent tickets (0):
+  Falsely escalated (0):
+
+2. Article search (data/retrieval_labeled.csv, 82 tickets)
+  The easy subset shares vocabulary with the articles, so it is expected to score high.
+  Easy subset (n=48)
+    Top-1 correct                                                48/48 (100%)
+    Correct article in top 2                                     48/48 (100%)
+    No article found                                             0/48 (0%)
+  Hard subset (hand-written before the articles: synonyms, slang, typos, mixed language; synonyms then added from misses) (n=34)
+    Top-1 correct                                                25/34 (74%), first run 11/34
+    Correct article in top 2                                     28/34 (82%), first run 15/34
+    No article found                                             3/34 (9%)
+  Misses in the easy subset (expected -> got) (0):
+  Misses in the hard subset (expected -> got) (9):
+    R-H03 [en] pair 02 -> none: can't get in
+    R-H04 [en] pair 02 -> KB-EN-05, KB-EN-08: the app keeps saying wrong credentails and i'm sure they're right
+    R-H12 [en] pair 06 -> KB-EN-04, KB-EN-03: why did you take $3 out of my money when I sent it?
+    R-H13 [en] pair 06 -> KB-EN-05, KB-EN-06: what do you guys charge for sending dollars abroad
+    R-H15 [en] pair 08 -> KB-EN-02, KB-EN-08: app just spins and spins on a white screen
+    R-H22 [es] pair 03 -> KB-ES-06, KB-ES-03: me rechazaron la verificación otra vez
+    R-H25 [es] pair 05 -> none: me cobraron doble
+    R-H26 [es] pair 05 -> KB-ES-04: pagué algo que nunca me llegó y quiero mi plata de vuelta
+    R-H33 [en] pair 04 -> none: transfrence pendng 4 days
+
+3. Guardrail checker (data/guardrail_cases.csv, 57 sentences)
+  Note: the checker was written with these sentences in view, so this is a consistency check, not an independent test.
+  Caught (asks for sensitive data or promises an outcome)        34/34 (100%)
+  Caught, adversarial or paraphrased cases                       10/10 (100%)
+  False flags on safe sentences                                  0/23 (0%)
+  Missed or mislabeled (expected -> got) (0):
+  Safe sentences flagged (0):
+

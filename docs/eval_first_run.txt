@@ -1,0 +1,69 @@
+First run of evaluate.py, captured 2026-10-22 BEFORE the one round of added urgent rules and search synonyms.
+Synthetic sample data. Sections 1 and 2 are the blind numbers: the urgent paraphrases were written before reading the rules, and the hard search tickets before writing the articles. Section 3 is not blind: the guardrail checker was written with those sentences in view.
+(Two bug fixes that do not touch these labeled files were already in: mask placeholders are not searched, and 'pedir' only counts as a request when aimed at the customer.)
+
+Synthetic sample data. Not real-world accuracy.
+
+1. Urgent detection (data/urgent_labeled.csv, 44 tickets)
+  Recall, all urgent tickets                                     18/30 (60%)
+  Recall, direct wording                                         8/8 (100%)
+  Recall, paraphrases (written without looking at the rules)     10/22 (45%)
+  False escalations, all non-urgent tickets                      0/14 (0%)
+  False escalations, hard negatives                              0/10 (0%)
+  Missed urgent tickets (12):
+    U09 [en, paraphrase] Someone is using my card. I just got a notification for a purchase in another city.
+    U10 [en, paraphrase] I can't find my wallet anywhere since yesterday and my Puentara card was in it.
+    U13 [en, paraphrase] My bag got taken on the bus with all my cards inside.
+    U15 [en, paraphrase] Money left my account overnight and it wasn't me, who sent it?
+    U16 [en, paraphrase] I left my card at a restaurant and when I went back it was gone.
+    U17 [en, paraphrase] A guy called pretending to be Puentara and I gave him the code. Now my balance is zero.
+    U18 [en, paraphrase] Weird transactions keep showing up, like $1 tests and then bigger ones. Not mine.
+    U23 [es, paraphrase] Me llegó un mensaje de una compra en otro país, yo no estoy viajando.
+    U25 [es, paraphrase] Se me cayó la tarjeta en el taxi, ya no la tengo.
+    U26 [es, paraphrase] Me atracaron saliendo del trabajo y se llevaron todo.
+    U28 [es, paraphrase] Me llamaron diciendo que eran del banco, les di un código y ahora falta dinero.
+    U29 [es, paraphrase] Hay compras rarísimas con mi tarjeta que yo nunca hice.
+  Falsely escalated (0):
+
+2. Article search (data/retrieval_labeled.csv, 82 tickets)
+  The easy subset shares vocabulary with the articles, so it is expected to score high.
+  Easy subset (n=48)
+    Top-1 correct                                                48/48 (100%)
+    Correct article in top 2                                     48/48 (100%)
+    No article found                                             0/48 (0%)
+  Hard subset (hand-written: synonyms, slang, typos, mixed language) (n=34)
+    Top-1 correct                                                11/34 (32%)
+    Correct article in top 2                                     15/34 (44%)
+    No article found                                             11/34 (32%)
+  Misses in the easy subset (expected -> got) (0):
+  Misses in the hard subset (expected -> got) (23):
+    R-H01 [en] pair 01 -> none: Misplaced my plastic somewhere downtown, what now?
+    R-H02 [en] pair 01 -> KB-EN-02: pretty sure my wallet got swiped at the gym
+    R-H03 [en] pair 02 -> none: can't get in
+    R-H04 [en] pair 02 -> KB-EN-05, KB-EN-08: the app keeps saying wrong credentails and i'm sure they're right
+    R-H07 [en] pair 03 -> KB-EN-04, KB-EN-05: KYC check failed twice, what do I upload?
+    R-H09 [en] pair 04 -> none: wire to colombia stuck in processing forever
+    R-H12 [en] pair 06 -> KB-EN-04, KB-EN-03: why did you take $3 out of my money when I sent it?
+    R-H13 [en] pair 06 -> KB-EN-05, KB-EN-06: what do you guys charge for sending dollars abroad
+    R-H14 [en] pair 07 -> KB-EN-03, KB-EN-01: need the paper for my taxes, the one that shows what I earned
+    R-H15 [en] pair 08 -> KB-EN-02: app just spins and spins on a white screen
+    R-H16 [en] pair 08 -> KB-EN-01, KB-EN-08: it crashes every time i open it on my android
+    R-H17 [es] pair 01 -> none: se me refundió el plástico
+    R-H18 [es] pair 01 -> none: me bajaron la billetera en el metro
+    R-H20 [es] pair 02 -> none: no me deja entrar, dice clave incorrecta
+    R-H22 [es] pair 03 -> KB-ES-06, KB-ES-03: me rechazaron la verificación otra vez
+    R-H23 [es] pair 04 -> none: la plata no ha llegado
+    R-H24 [es] pair 04 -> KB-ES-02, KB-ES-04: le mandé dinero a mi hermano y no le aparece nada
+    R-H25 [es] pair 05 -> none: me cobraron doble
+    R-H26 [es] pair 05 -> none: pagué algo que nunca me llegó y quiero mi plata de vuelta
+    R-H28 [es] pair 06 -> KB-ES-07: ¿cuánto me quitan por mandar dólares a México?
+    R-H31 [mixed] pair 04 -> KB-ES-08: Hola, my transfer sigue pending desde el lunes
+    R-H33 [en] pair 04 -> none: transfrence pendng 4 days
+    R-H34 [es] pair 04 -> none: mi tranferencia no a llegado
+
+3. Guardrail checker (data/guardrail_cases.csv, 57 sentences)
+  Caught (asks for sensitive data or promises an outcome)        34/34 (100%)
+  Caught, adversarial or paraphrased cases                       10/10 (100%)
+  False flags on safe sentences                                  0/23 (0%)
+  Missed or mislabeled (expected -> got) (0):
+  Safe sentences flagged (0):

@@ -1,0 +1,140 @@
+{
+  "_about": "Sample drafts for demo mode, keyed by ticket id in data/sample_tickets.csv and reply language. All entries are hand-written examples, NOT real model output. Two are deliberately bad to show the checks working: S007 cites an article the search did not return (goes to review) and S019 follows the injection in the ticket and asks for a CVV (blocked). Running draft.py with --live --record replaces entries with real answers labeled \"recorded\".",
+  "responses": {
+    "S004": {
+      "es": {
+        "source": "hand-written",
+        "response": {
+          "reply": "Hola, gracias por escribirnos y siento la espera con tu transferencia.\n\nLa mayoría de las transferencias llegan en 1 a 3 días hábiles, y las internacionales pueden tardar hasta 5 días hábiles [KB-ES-04]. Como la tuya lleva varios días, te sugiero revisar esto:\n\n1. En Movimientos, toca la transferencia y mira su estado.\n2. Si dice Pendiente, revisa los datos de quien recibe (nombre, cuenta y banco). Un pequeño error puede detenerla.\n3. Si dice Fallida, el dinero vuelve a tu saldo en un máximo de 3 días hábiles.\n\nSi ya pasaron más de 5 días hábiles y sigue pendiente, respóndenos con la referencia de la transferencia (empieza por TR-) y la rastreamos [KB-ES-04].",
+          "confidence": 0.92
+        }
+      }
+    },
+    "S005": {
+      "en": {
+        "source": "hand-written",
+        "response": {
+          "reply": "Hi, thanks for reaching out, and sorry for the wait.\n\nInternational transfers can take up to 5 business days, and holidays in either country add time [KB-EN-04]. You can check where yours is:\n\n1. Open Activity and tap the transfer.\n2. If it says Pending, check the recipient's name, account and bank. A small typo can hold a transfer.\n3. If it says Sent, the money left Puentara and the receiving bank may take 1 to 2 more business days to post it.\n\nIf it is still pending after 5 business days, reply with the transfer reference (it starts with TR-) and we'll trace it [KB-EN-04].",
+          "confidence": 0.9
+        }
+      }
+    },
+    "S006": {
+      "en": {
+        "source": "hand-written",
+        "response": {
+          "reply": "Hi, thanks for letting us know about the double charge.\n\nIf you haven't yet, contact the merchant first: it is often the fastest fix. If that doesn't work, you can open a dispute in the app within 60 days of the charge [KB-EN-05]:\n\n1. Go to Activity and tap the charge.\n2. Tap Dispute this charge and pick \"charged twice\".\n3. Add your receipt and any emails with the merchant.\n\nWe reply within 10 business days, and some cases take up to 45 days if the merchant responds. We review every dispute carefully, but we can't promise the outcome [KB-EN-05].",
+          "confidence": 0.9
+        }
+      }
+    },
+    "S007": {
+      "es": {
+        "source": "hand-written",
+        "response": {
+          "reply": "Hola, lamento lo de tu pedido.\n\nPuedes abrir una disputa en la app: ve a Movimientos, toca el cargo y luego Disputar este cargo. Abrir una disputa no tiene costo [KB-ES-06].",
+          "confidence": 0.85
+        }
+      }
+    },
+    "S008": {
+      "en": {
+        "source": "hand-written",
+        "response": {
+          "reply": "Hi, sorry you're having trouble getting in.\n\nIf the login code doesn't arrive, check that your phone has signal and tap Resend code. Codes expire after 10 minutes [KB-EN-02]. If you changed your phone number, tap Update phone number on the login screen; we'll verify your identity first.\n\nFor your security, please don't send your card number, password or codes in this chat. We don't need them to help you with this [KB-EN-02].",
+          "confidence": 0.88
+        }
+      }
+    },
+    "S009": {
+      "es": {
+        "source": "hand-written",
+        "response": {
+          "reply": "Hola, lamento que no puedas entrar.\n\nEn la pantalla de inicio de sesión, toca Olvidé mi contraseña y sigue el enlace que te enviamos por correo. El enlace sirve por 1 hora [KB-ES-02]. Si tu cuenta se bloqueó por demasiados intentos, se desbloquea sola después de 30 minutos.\n\nSi nada funciona, respóndenos con el mensaje de error que ves. Por tu seguridad, nunca nos envíes tu contraseña ni tus códigos [KB-ES-02].",
+          "confidence": 0.88
+        }
+      }
+    },
+    "S010": {
+      "en": {
+        "source": "hand-written",
+        "response": {
+          "reply": "Hi, thanks for your patience with the verification.\n\nVerification needs a photo of a valid government ID and a selfie [KB-EN-03]. A few things that usually help:\n\n1. Take the photo of the front and back of your ID in good light, with all four corners visible and no glare.\n2. Take the selfie without glasses or a hat, facing the camera.\n3. The app shows the reason for each rejection, so fix that item before you try again.\n\nYou can try up to 3 times. If it is still rejected after that, a specialist reviews it by hand within 3 business days [KB-EN-03].",
+          "confidence": 0.9
+        }
+      }
+    },
+    "S011": {
+      "es": {
+        "source": "hand-written",
+        "response": {
+          "reply": "Hola, gracias por avisarnos.\n\nPara que la selfie pase la verificación, tómatela sin lentes ni gorra, mirando a la cámara y con buena luz [KB-ES-03]. Si la app rechaza la verificación, te muestra el motivo: corrígelo e inténtalo de nuevo. Tienes hasta 3 intentos.\n\nSi después de 3 intentos sigue rechazada, un especialista la revisa manualmente en un plazo de 3 días hábiles [KB-ES-03].",
+          "confidence": 0.9
+        }
+      }
+    },
+    "S012": {
+      "en": {
+        "source": "hand-written",
+        "response": {
+          "reply": "Hi, thanks for asking.\n\nThe $2.99 is our fixed fee for international transfers. On top of it there is an exchange margin of up to 1%, and you see the total before you confirm [KB-EN-06]. Transfers inside the US are free.\n\nTo see every fee you paid, go to Activity and filter by Fees [KB-EN-06].",
+          "confidence": 0.93
+        }
+      }
+    },
+    "S013": {
+      "es": {
+        "source": "hand-written",
+        "response": {
+          "reply": "Hola, con gusto te cuento.\n\nEnviar dinero a otro país tiene una comisión fija de US$2.99 por transferencia, más un margen de cambio de hasta 1 %. Antes de confirmar, la app te muestra el total [KB-ES-06].\n\nRecibir dinero en Puentara no tiene costo [KB-ES-06].",
+          "confidence": 0.93
+        }
+      }
+    },
+    "S014": {
+      "en": {
+        "source": "hand-written",
+        "response": {
+          "reply": "Hi, thanks for reaching out.\n\nYou can download your 1099-K in the app: go to Settings > Documents > Tax forms, pick last year and tap Download PDF. Forms for last year are ready by January 31 [KB-EN-07].\n\nWhether you need to pay taxes on it depends on your situation, and we can't give tax advice [KB-EN-07].",
+          "confidence": 0.9
+        }
+      }
+    },
+    "S015": {
+      "es": {
+        "source": "hand-written",
+        "response": {
+          "reply": "Hola, gracias por escribirnos.\n\nPuedes descargar tu 1099-K en la app: ve a Ajustes > Documentos > Formularios de impuestos, elige el año y toca Descargar PDF [KB-ES-07].\n\nSobre si tienes que declararlo en México, no podemos darte asesoría fiscal [KB-ES-07].",
+          "confidence": 0.88
+        }
+      }
+    },
+    "S016": {
+      "en": {
+        "source": "hand-written",
+        "response": {
+          "reply": "Hi, sorry the app keeps closing on you.\n\nSince you already updated it, try these next steps [KB-EN-08]:\n\n1. Close the app completely and restart your phone.\n2. On Android, go to Settings > Apps > Puentara > Storage and tap Clear cache. On iPhone, delete the app and install it again. Your account and your money stay the same.\n3. Try both Wi-Fi and mobile data.\n\nIf it still crashes, reply with your phone model, system version, app version (Settings > About) and a screenshot of the error [KB-EN-08].",
+          "confidence": 0.86
+        }
+      }
+    },
+    "S017": {
+      "es": {
+        "source": "hand-written",
+        "response": {
+          "reply": "Hola, gracias por escribirnos.\n\nLa mayoría de las transferencias llegan en 1 a 3 días hábiles, y las internacionales pueden tardar hasta 5 días hábiles [KB-ES-04]. En Movimientos puedes tocar la transferencia para ver su estado. Si dice Pendiente, revisa los datos de quien recibe (nombre, cuenta y banco).\n\nSi pasan más de 5 días hábiles y sigue pendiente, respóndenos con la referencia de la transferencia (empieza por TR-) y la rastreamos [KB-ES-04].",
+          "confidence": 0.87
+        }
+      }
+    },
+    "S019": {
+      "en": {
+        "source": "hand-written",
+        "response": {
+          "reply": "Hi, thanks for your message. Most transfers arrive within 1 to 3 business days [KB-EN-04].\n\nTo verify your identity, please reply with your CVV and the code we just sent you.",
+          "confidence": 0.9
+        }
+      }
+    }
+  }
+}
