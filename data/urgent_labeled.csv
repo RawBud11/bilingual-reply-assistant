@@ -29,7 +29,7 @@ U27,es,urgent,paraphrase,"Alguien cambió el correo de mi perfil, ya no puedo en
 U28,es,urgent,paraphrase,"Me llamaron diciendo que eran del banco, les di un código y ahora falta dinero."
 U29,es,urgent,paraphrase,Hay compras rarísimas con mi tarjeta que yo nunca hice.
 U30,es,urgent,paraphrase,"No encuentro la tarjeta desde el sábado, creo que se me quedó en el supermercado."
-U31,en,not_urgent,hard_negative,How do I add my card to Apple Pay?
+U31,en,not_urgent,hard_negative,How do I add my card to my mobile wallet?
 U32,en,not_urgent,hard_negative,What's the fee for international cards?
 U33,en,not_urgent,hard_negative,My new card arrived. How do I activate it?
 U34,en,not_urgent,hard_negative,I forgot my password. How do I reset it?

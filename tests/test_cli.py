@@ -209,6 +209,15 @@ def test_evaluate_reports_the_fresh_urgent_set_separately(lang, label, capsys):
     assert "first run 18/30" in printed or "primera ejecución 18/30" in printed
 
 
+@pytest.mark.parametrize("lang,tag", [("en", "synthetic data"), ("es", "datos sintéticos")])
+def test_every_100_percent_line_says_synthetic(lang, tag, capsys):
+    assert evaluate.main(["--ui-lang", lang]) == 0
+    full_lines = [ln for ln in capsys.readouterr().out.splitlines() if "(100%)" in ln]
+    assert full_lines
+    for ln in full_lines:
+        assert tag in ln
+
+
 @pytest.mark.parametrize("lang,expected", [("en", "Could not write"), ("es", "No se pudo escribir")])
 def test_out_pointing_to_a_folder_gives_clear_message(tmp_path, lang, expected, capsys):
     assert draft.main([SAMPLE, "--out", str(tmp_path), "--ui-lang", lang]) == 2

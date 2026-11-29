@@ -14,7 +14,7 @@ Planned, built and tested the tool.
 
 ## Short description
 
-Agents lose time searching the help center and retyping the same answers, and Spanish tickets wait for a Spanish speaker. I built a tool that does reply drafting from a help center with keyword search, source citations and mandatory human review. It masks card numbers, codes, emails and phones, replies in the customer's language, and blocks drafts that ask for a CVV or promise a refund. Lost cards and fraud skip the AI and go to a person. Nothing is sent automatically. Free demo mode, 280 tests. Demo company and data are fictional.
+Agents lose time searching the help center and retyping the same answers, and Spanish tickets wait for a Spanish speaker. I built a tool that does reply drafting from a help center with keyword search, source citations and mandatory human review. It masks card numbers, codes, emails and phones, replies in the customer's language, and blocks drafts that ask for a CVV or promise a refund. Lost cards and fraud skip the AI and go to a person. Nothing is sent automatically. Free demo mode, 282 tests. Demo company and data are fictional.
 
 (Check the current character limit in the Upwork form. This text is under 600 characters.)
 
@@ -61,7 +61,7 @@ Los agentes pierden tiempo buscando en el centro de ayuda y escribiendo una y ot
 
 ## Media to upload
 
-**Cover image:** `docs/review_page.png`, the review page with ESCALATE, BLOCKED and NEEDS REVIEW cards and the "Nothing is sent from this page" banner. Retake it first so it also shows a READY FOR REVIEW card with a cited draft, then upload it first so Upwork uses it as the thumbnail.
+**Cover image:** `docs/review_page.png`, the review page with ESCALATE, BLOCKED, NEEDS REVIEW and READY FOR REVIEW cards and the "Nothing is sent from this page" banner. It is a tall image, so Upwork may crop the thumbnail to the top. Upload it first so Upwork uses it as the thumbnail.
 
 Optional extra images, taken from a real demo run:
 

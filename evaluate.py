@@ -118,8 +118,11 @@ def print_report(lang, urgent, fresh, retrieval, guard, counts):
         hits, total = FIRST_RUN[key]
         return f'{value}, {e["first_run"].format(value=f"{hits}/{total}")}'
 
+    # Lines that can read 100% say on the same line why it is not a real-world number.
+    tags = {"recall_all": "tag_tuned", "recall_direct": "tag_synthetic", "recall_para": "tag_tuned"}
     for key in ("recall_all", "recall_direct", "recall_para", "false_all", "false_hard"):
-        line(e[key], with_first_run(pct(urgent[key]), key))
+        value = with_first_run(pct(urgent[key]), key)
+        line(e[key], f'{value}, {e[tags[key]]}' if key in tags else value)
     line(e["recall_fresh"], pct(fresh["recall_all"]))
     for key, rows in (("missed", urgent["missed"] + fresh["missed"]), ("false_list", urgent["false_list"])):
         print(f"  {e[key]} ({len(rows)}):")
@@ -132,8 +135,9 @@ def print_report(lang, urgent, fresh, retrieval, guard, counts):
     for subset in ("easy", "hard"):
         s = retrieval.get(subset, {"n": 0, "top1": 0, "top2": 0, "none": 0, "misses": []})
         print(f'  {e["subset"][subset]} (n={s["n"]})')
-        line("  " + e["top1"], with_first_run(pct((s["top1"], s["n"])), f"{subset}_top1"))
-        line("  " + e["top2"], with_first_run(pct((s["top2"], s["n"])), f"{subset}_top2"))
+        tag = f', {e["tag_easy"]}' if subset == "easy" else ""
+        line("  " + e["top1"], with_first_run(pct((s["top1"], s["n"])), f"{subset}_top1") + tag)
+        line("  " + e["top2"], with_first_run(pct((s["top2"], s["n"])), f"{subset}_top2") + tag)
         line("  " + e["none_rate"], pct((s["none"], s["n"])))
     for subset in ("easy", "hard"):
         misses = retrieval.get(subset, {"misses": []})["misses"]
@@ -146,7 +150,8 @@ def print_report(lang, urgent, fresh, retrieval, guard, counts):
     print(e["guard_title"].format(path="data/guardrail_cases.csv", count=counts[2]))
     print(f'  {e["guard_note"]}')
     for key in ("caught", "caught_adv", "false_flags"):
-        line(e[key], pct(guard[key]))
+        tag = f', {e["tag_consistency"]}' if key != "false_flags" else ""
+        line(e[key], pct(guard[key]) + tag)
     for key, rows in (("guard_misses", guard["misses"]), ("guard_false", guard["false_list"])):
         print(f"  {e[key]} ({len(rows)}):")
         for r, got in rows:

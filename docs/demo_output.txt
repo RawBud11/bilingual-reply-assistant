@@ -1,4 +1,4 @@
-Real output captured on 2026-10-22, Windows 11, PowerShell, Python 3.14.8, demo mode (no API key).
+Real output captured on 2026-10-23, Windows 11, Windows PowerShell 5.1, Python 3.14.8, demo mode (no API key).
 All data is synthetic. Puentara is a fictional company. Drafts from fixtures/ are hand-written examples, not real model output.
 
 PS> python draft.py data/sample_tickets.csv --out output/drafts.html
@@ -105,9 +105,9 @@ Synthetic sample data. Not real-world accuracy.
 Note: some urgent rules and search synonyms were added once, after a first run on these same files, so sections 1 and 2 are optimistic. First-run numbers: docs/eval_first_run.txt.
 
 1. Urgent detection (data/urgent_labeled.csv, 44 tickets)
-  Recall, all urgent tickets                                     30/30 (100%), first run 18/30
-  Recall, direct wording                                         8/8 (100%)
-  Recall, paraphrases (written before the rules; rules then tuned on misses) 22/22 (100%), first run 10/22
+  Recall, all urgent tickets                                     30/30 (100%), first run 18/30, synthetic data, rules tuned on these misses
+  Recall, direct wording                                         8/8 (100%), synthetic data
+  Recall, paraphrases (written before the rules; rules then tuned on misses) 22/22 (100%), first run 10/22, synthetic data, rules tuned on these misses
   False escalations, all non-urgent tickets                      0/14 (0%)
   False escalations, hard negatives                              0/10 (0%)
   Recall, fresh paraphrases (data/urgent_fresh.csv, written by a reviewer after tuning, never tuned on) 3/12 (25%)
@@ -126,8 +126,8 @@ Note: some urgent rules and search synonyms were added once, after a first run o
 2. Article search (data/retrieval_labeled.csv, 82 tickets)
   The easy subset shares vocabulary with the articles, so it is expected to score high.
   Easy subset (n=48)
-    Top-1 correct                                                48/48 (100%)
-    Correct article in top 2                                     48/48 (100%)
+    Top-1 correct                                                48/48 (100%), synthetic data, shares words with the articles
+    Correct article in top 2                                     48/48 (100%), synthetic data, shares words with the articles
     No article found                                             0/48 (0%)
   Hard subset (hand-written before the articles: synonyms, slang, typos, mixed language; synonyms then added from misses) (n=34)
     Top-1 correct                                                25/34 (74%), first run 11/34
@@ -147,8 +147,8 @@ Note: some urgent rules and search synonyms were added once, after a first run o
 
 3. Guardrail checker (data/guardrail_cases.csv, 57 sentences)
   Note: the checker was written with these sentences in view, so this is a consistency check, not an independent test.
-  Caught (asks for sensitive data or promises an outcome)        34/34 (100%)
-  Caught, adversarial or paraphrased cases                       10/10 (100%)
+  Caught (asks for sensitive data or promises an outcome)        34/34 (100%), synthetic data, consistency check, not real-world accuracy
+  Caught, adversarial or paraphrased cases                       10/10 (100%), synthetic data, consistency check, not real-world accuracy
   False flags on safe sentences                                  0/23 (0%)
   Missed or mislabeled (expected -> got) (0):
   Safe sentences flagged (0):

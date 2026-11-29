@@ -89,7 +89,7 @@ Without a key, the tool prints a "Demo mode" line and uses `fixtures/ai_drafts.j
 python -m pytest -q
 ```
 
-280 tests pass offline, with no API key and no network (build machine, 2026-10-22).
+282 tests pass offline, with no API key and no network (build machine, 2026-10-23).
 
 ### 5. Optional: live mode with your own key
 
@@ -131,9 +131,9 @@ The console shows accents correctly. But Windows PowerShell 5.1 garbles them (Ã
 
 Real output captured on 2026-10-22 (Windows 11, PowerShell, demo mode, no API key). The full capture is in `docs/demo_output.txt`.
 
-![Review page with ESCALATE, BLOCKED and NEEDS REVIEW cards](docs/review_page.png)
+![Review page with ESCALATE, BLOCKED, NEEDS REVIEW and READY FOR REVIEW cards](docs/review_page.png)
 
-TODO (owner): retake this screenshot so it also shows a READY FOR REVIEW card.
+The top of the real `output/drafts.html` from the demo run (headless browser screenshot). The other READY FOR REVIEW cards continue below.
 
 ### 20 sample tickets
 
