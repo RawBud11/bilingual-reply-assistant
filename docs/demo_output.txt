@@ -105,12 +105,22 @@ Synthetic sample data. Not real-world accuracy.
 Note: some urgent rules and search synonyms were added once, after a first run on these same files, so sections 1 and 2 are optimistic. First-run numbers: docs/eval_first_run.txt.
 
 1. Urgent detection (data/urgent_labeled.csv, 44 tickets)
-  Recall, all urgent tickets                                     30/30 (100%)
+  Recall, all urgent tickets                                     30/30 (100%), first run 18/30
   Recall, direct wording                                         8/8 (100%)
   Recall, paraphrases (written before the rules; rules then tuned on misses) 22/22 (100%), first run 10/22
   False escalations, all non-urgent tickets                      0/14 (0%)
   False escalations, hard negatives                              0/10 (0%)
-  Missed urgent tickets (0):
+  Recall, fresh paraphrases (data/urgent_fresh.csv, written by a reviewer after tuning, never tuned on) 3/12 (25%)
+  Missed urgent tickets (9):
+    R01 [en, fresh] My card got pickpocketed at the concert
+    R02 [en, fresh] I think my card was skimmed at a gas station
+    R03 [en, fresh] There's a $500 purchase at an online store I never did
+    R04 [en, fresh] Someone took money from my account last night
+    R05 [en, fresh] I got a text asking me to confirm a code and I did, now there are payments I don't know
+    R09 [es, fresh] Alguien está usando mi tarjeta
+    R10 [es, fresh] Desapareció dinero de mi cuenta
+    R11 [es, fresh] Hay un cargo que no conozco de 300 dólares
+    R12 [en, fresh] My account shows a login from Brazil, I'm in Texas
   Falsely escalated (0):
 
 2. Article search (data/retrieval_labeled.csv, 82 tickets)
@@ -142,4 +152,3 @@ Note: some urgent rules and search synonyms were added once, after a first run o
   False flags on safe sentences                                  0/23 (0%)
   Missed or mislabeled (expected -> got) (0):
   Safe sentences flagged (0):
-

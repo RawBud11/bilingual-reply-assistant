@@ -196,6 +196,19 @@ def test_evaluate_shows_first_run_next_to_tuned_numbers(lang, expected, english_
         assert text not in printed
 
 
+@pytest.mark.parametrize("lang,label", [
+    ("en", "Recall, fresh paraphrases"),
+    ("es", "Detectados, paráfrasis nuevas"),
+])
+def test_evaluate_reports_the_fresh_urgent_set_separately(lang, label, capsys):
+    fresh = evaluate.read_csv(evaluate.FRESH_FILE)
+    assert len(fresh) == 12 and all(r["label"] == "urgent" for r in fresh)
+    assert evaluate.main(["--ui-lang", lang]) == 0
+    printed = capsys.readouterr().out
+    assert label in printed
+    assert "first run 18/30" in printed or "primera ejecución 18/30" in printed
+
+
 @pytest.mark.parametrize("lang,expected", [("en", "Could not write"), ("es", "No se pudo escribir")])
 def test_out_pointing_to_a_folder_gives_clear_message(tmp_path, lang, expected, capsys):
     assert draft.main([SAMPLE, "--out", str(tmp_path), "--ui-lang", lang]) == 2

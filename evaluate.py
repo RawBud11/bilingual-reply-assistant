@@ -5,6 +5,7 @@ Usage:
   python evaluate.py --ui-lang es
 
 1. Urgent detection   data/urgent_labeled.csv     (masking + rules, as in draft.py)
+                      data/urgent_fresh.csv       (written by a reviewer after tuning, never tuned on)
 2. Article search     data/retrieval_labeled.csv  (easy and hard subsets)
 3. Guardrail checker  data/guardrail_cases.csv
 
@@ -28,13 +29,14 @@ from reply_assistant.rules import apply_rules
 from reply_assistant.strings import t
 
 URGENT_FILE = config.DATA_DIR / "urgent_labeled.csv"
+FRESH_FILE = config.DATA_DIR / "urgent_fresh.csv"
 RETRIEVAL_FILE = config.DATA_DIR / "retrieval_labeled.csv"
 GUARDRAIL_FILE = config.DATA_DIR / "guardrail_cases.csv"
 
 # The blind first-run numbers, before the one round of added rules and
 # synonyms (full output: docs/eval_first_run.txt). Printed next to the
 # current numbers so a tuned 100% is never read as a blind result.
-FIRST_RUN = {"recall_para": (10, 22), "hard_top1": (11, 34), "hard_top2": (15, 34)}
+FIRST_RUN = {"recall_all": (18, 30), "recall_para": (10, 22), "hard_top1": (11, 34), "hard_top2": (15, 34)}
 
 
 def read_csv(path):
@@ -104,7 +106,7 @@ def line(label, value):
     print(f"  {label:<62} {value}")
 
 
-def print_report(lang, urgent, retrieval, guard, counts):
+def print_report(lang, urgent, fresh, retrieval, guard, counts):
     e = t(lang, "eval")
     print(e["header"])
     print(e["tuned_note"])
@@ -118,7 +120,8 @@ def print_report(lang, urgent, retrieval, guard, counts):
 
     for key in ("recall_all", "recall_direct", "recall_para", "false_all", "false_hard"):
         line(e[key], with_first_run(pct(urgent[key]), key))
-    for key, rows in (("missed", urgent["missed"]), ("false_list", urgent["false_list"])):
+    line(e["recall_fresh"], pct(fresh["recall_all"]))
+    for key, rows in (("missed", urgent["missed"] + fresh["missed"]), ("false_list", urgent["false_list"])):
         print(f"  {e[key]} ({len(rows)}):")
         for r in rows:
             print(f'    {r["id"]} [{r["lang"]}, {r["kind"]}] {r["text"]}')
@@ -158,7 +161,7 @@ def main(argv=None):
     urgent_rows, retrieval_rows, guard_rows = (read_csv(URGENT_FILE), read_csv(RETRIEVAL_FILE),
                                                read_csv(GUARDRAIL_FILE))
     indexes = build_indexes(load_kb())
-    print_report(args.ui_lang, evaluate_urgent(urgent_rows),
+    print_report(args.ui_lang, evaluate_urgent(urgent_rows), evaluate_urgent(read_csv(FRESH_FILE)),
                  evaluate_retrieval(retrieval_rows, indexes), evaluate_guardrails(guard_rows),
                  (len(urgent_rows), len(retrieval_rows), len(guard_rows)))
     return 0

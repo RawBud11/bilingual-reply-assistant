@@ -1,0 +1,13 @@
+id,lang,label,kind,text
+R01,en,urgent,fresh,My card got pickpocketed at the concert
+R02,en,urgent,fresh,I think my card was skimmed at a gas station
+R03,en,urgent,fresh,There's a $500 purchase at an online store I never did
+R04,en,urgent,fresh,Someone took money from my account last night
+R05,en,urgent,fresh,"I got a text asking me to confirm a code and I did, now there are payments I don't know"
+R06,es,urgent,fresh,Me clonaron la tarjeta
+R07,es,urgent,fresh,Me hackearon el correo y ahora entran a mi cuenta
+R08,es,urgent,fresh,Me robaron el celular y tengo la app abierta
+R09,es,urgent,fresh,Alguien está usando mi tarjeta
+R10,es,urgent,fresh,Desapareció dinero de mi cuenta
+R11,es,urgent,fresh,Hay un cargo que no conozco de 300 dólares
+R12,en,urgent,fresh,"My account shows a login from Brazil, I'm in Texas"

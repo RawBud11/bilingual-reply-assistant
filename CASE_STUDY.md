@@ -34,7 +34,7 @@ Nothing is sent from the page. It has no send button. The agent copies the draft
 - Keyword search (a small BM25 scorer) over 8 placeholder help articles in English and Spanish.
 - Claude API for drafts in live mode. Demo mode runs free with hand-written sample drafts.
 - Draft checks in both languages, a fixed holding reply for urgent cases, and a read-only HTML review page.
-- 278 automated tests and an evaluation script with labeled synthetic tickets.
+- 280 automated tests and an evaluation script with labeled synthetic tickets.
 
 ## What the demo shows (sample data)
 

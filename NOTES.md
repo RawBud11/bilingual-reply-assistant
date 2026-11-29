@@ -32,6 +32,8 @@
 - After the round: urgent recall 30/30, paraphrases 22/22, false escalations 0/14; search hard
   top-1 25/34 (74%), top-2 28/34 (82%), no article 3/34 (9%). These are optimistic: the additions
   were written from the misses in the same files. The first-run numbers are the honest estimate.
+- Fresh check after tuning: a reviewer wrote 12 new urgent tickets (`data/urgent_fresh.csv`),
+  never used for tuning. The rules catch 3/12. `evaluate.py` reports this on its own line.
 - Bug fixes made before the first run (they do not touch the labeled files): mask placeholders
   are not used as search words; Spanish "pedir" only counts as a request when aimed at the
   customer ("te pediremos"), because "pedir un código nuevo" in KB-ES-02 was flagged.

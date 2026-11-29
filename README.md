@@ -89,7 +89,7 @@ Without a key, the tool prints a "Demo mode" line and uses `fixtures/ai_drafts.j
 python -m pytest -q
 ```
 
-278 tests pass offline, with no API key and no network (reviewer's clean copy, 2026-10-22).
+280 tests pass offline, with no API key and no network (build machine, 2026-10-22).
 
 ### 5. Optional: live mode with your own key
 
@@ -216,19 +216,28 @@ Abre output\borradores.html en tu navegador para revisar los borradores. No se e
 
 `python evaluate.py` scores the tool on hand-labeled **synthetic** tickets. These numbers are not real-world accuracy.
 
-After the first run, I added some urgent rules and search synonyms **once**, written from the misses in the same files, and then stopped. So the "after" numbers are optimistic. **The first-run numbers are the honest estimate.** The first run is saved in `docs/eval_first_run.txt`.
+After the first run, I added some urgent rules and search synonyms **once**, written from the misses in the same files, and then stopped. So the "after" numbers are optimistic. **The first-run numbers and the fresh set are the honest estimate.** The first run is saved in `docs/eval_first_run.txt`.
 
-| Measure (synthetic sample data) | First run | After one tuning round |
+**Urgent detection on reworded tickets (synthetic sample data):**
+
+- **First run: 10/22** reworded urgent tickets caught (written before reading the rules).
+- **Fresh set: 3/12** caught. A reviewer wrote these 12 tickets after the rules were tuned, and they were never used for tuning (`data/urgent_fresh.csv`). All 5 English ones were missed, for example "My card got pickpocketed at the concert".
+- After rules were tuned on the same misses: 22/22 on the original 22. This only shows the added rules cover the tickets they were written from.
+
+**Article search on hard tickets** (slang, typos, mixed language, words not in the articles; synthetic sample data):
+
+- **First run: 11/34** correct article first, 15/34 in the top 2, 11/34 with no article found.
+- After synonyms were tuned on the same misses: 25/34 first, 28/34 in the top 2, 3/34 with no article found.
+
+**Other measures (synthetic sample data):**
+
+| Measure | First run | After one tuning round |
 |---|---|---|
-| Urgent tickets caught, paraphrases (22) | 10/22 | 22/22 |
 | Urgent tickets caught, direct wording (8) | 8/8 | 8/8 |
 | False escalations, non-urgent tickets (14) | 0/14 | 0/14 |
-| Article search, hard tickets, correct article first (34) | 11/34 | 25/34 |
-| Article search, hard tickets, correct article in top 2 (34) | 15/34 | 28/34 |
-| Article search, hard tickets, no article found (34) | 11/34 | 3/34 |
 | Article search, easy tickets, correct article first (48) | 48/48 | 48/48 |
 
-- The urgent paraphrases were written before reading the rules. The hard search tickets (slang, typos, mixed language, words not in the articles) were written before the articles.
+- The original reworded urgent tickets were written before reading the rules. The hard search tickets were written before the articles.
 - The easy search tickets share words with the articles, so they are expected to score high.
 - **Draft checker: 34/34 caught, 0/23 false flags.** This is a **consistency check, not an independent test**: the checker was written with those sentences in view. A fresh set of sentences written later by the reviewer was caught much less often (see Known limitations).
 
@@ -236,6 +245,8 @@ After the first run, I added some urgent rules and search synonyms **once**, wri
 PS> python evaluate.py
 Synthetic sample data. Not real-world accuracy.
 Note: some urgent rules and search synonyms were added once, after a first run on these same files, so sections 1 and 2 are optimistic. First-run numbers: docs/eval_first_run.txt.
+...
+  Recall, fresh paraphrases (data/urgent_fresh.csv, written by a reviewer after tuning, never tuned on) 3/12 (25%)
 ...
   Hard subset (hand-written before the articles: synonyms, slang, typos, mixed language; synonyms then added from misses) (n=34)
     Top-1 correct                                                25/34 (74%), first run 11/34
@@ -304,14 +315,16 @@ This is a demo project. It does not claim any compliance certification.
 
 ## Known limitations
 
-- **The draft checker is phrase matching: a safety net, not a guarantee.** A person reads every draft. It misses promises and requests with new wording. Examples the reviewer found that pass today: "Your money will be back in your account within 5 days", "Drop your card number below", and a second promise after a negated one joined by "and/y", such as "We can't promise a date and we will refund you in full" or "No te prometemos plazos y te devolveremos el dinero".
+- **Urgent detection is rule-based and misses many reworded tickets.** On the fresh set it caught 3 of 12 (synthetic sample data). A missed urgent ticket (for example "My card got pickpocketed at the concert") gets a normal draft marked "needs a human", not ESCALATE.
+- **The draft checker is phrase matching: a safety net, not a guarantee.** Every draft needs human review. It misses promises and requests with new wording. Examples the reviewer found that pass today: "Your money will be back in your account within 5 days", "Drop your card number below", and a second promise after a negated one joined by "and/y", such as "We can't promise a date and we will refund you in full" or "No te prometemos plazos y te devolveremos el dinero".
 - **The citation check only confirms that a cited article was found by the search**, not that the draft says what the article says.
 - **Masking scope.** Masked: card numbers, CVVs, one-time codes, emails and phone numbers. **Not masked:** names, account numbers, IBANs, addresses, passwords typed in plain text, and phone numbers written as one block of digits (like `5550100199`).
 - **The mask labels stay in English** (`[CARD NUMBER MASKED]`) inside Spanish tickets.
 - **The holding reply is specific to the fictional Puentara.** "Freeze your card in the app (Cards > Freeze card)" must be adapted to a real client's app and process.
 - **Categories guessed from the best article can be odd.** When the rules can't decide, the category comes from the top article. "¿Cómo cambio el correo de mi cuenta?" becomes `fees`.
 - **Keyword search only matches words.** Slang, typos and words not in the articles can find the wrong article or none ("me cobraron doble" finds nothing).
-- **Urgent detection is the keyword rules only.** A missed urgent ticket (for example "My card got pickpocketed at the concert") gets a normal draft marked "needs a human", not ESCALATE.
+- **Live mode has never called the real API.** See "Not verified".
+- **The standard Linux install and macOS are not verified.** See "Not verified".
 - **Only English and Spanish.** Other languages get no draft.
 - **The help center is a placeholder:** 8 short articles per language.
 - **It reads CSV exports**, not a live helpdesk connection.

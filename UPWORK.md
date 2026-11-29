@@ -14,7 +14,7 @@ Planned, built and tested the tool.
 
 ## Short description
 
-Agents lose time searching the help center and retyping the same answers, and Spanish tickets wait for a Spanish speaker. I built a tool that does reply drafting from a help center with keyword search, source citations and mandatory human review. It masks card numbers, codes, emails and phones, replies in the customer's language, and blocks drafts that ask for a CVV or promise a refund. Lost cards and fraud skip the AI and go to a person. Nothing is sent automatically. Free demo mode, 278 tests. Demo company and data are fictional.
+Agents lose time searching the help center and retyping the same answers, and Spanish tickets wait for a Spanish speaker. I built a tool that does reply drafting from a help center with keyword search, source citations and mandatory human review. It masks card numbers, codes, emails and phones, replies in the customer's language, and blocks drafts that ask for a CVV or promise a refund. Lost cards and fraud skip the AI and go to a person. Nothing is sent automatically. Free demo mode, 280 tests. Demo company and data are fictional.
 
 (Check the current character limit in the Upwork form. This text is under 600 characters.)
 
@@ -37,15 +37,10 @@ Send me a few sanitized sample tickets and a couple of your help articles, and I
 - Customer Service
 - Python
 - Automation
-- API Integration
-- Artificial Intelligence
-
-(API Integration and Artificial Intelligence are marked "Unknown" in your profile. They are listed as tags only. Remove them if you prefer.)
 
 ## Job posts this fits
 
-- "Zendesk AI Assistant ..." for support agents (a real post seen on 2026-10-19). That post asked for more than this project builds, such as a live Zendesk connection and search over past tickets. Say so in the proposal.
-- "AI Chatbot Developer for Customer Support Automation"
+- Built for postings that ask for an AI assistant on top of a helpdesk. This project covers reply drafting with human review, not an integration with a ticketing system.
 - Bilingual EN/ES support roles, as a work sample to link.
 
 ## Proposal snippet
